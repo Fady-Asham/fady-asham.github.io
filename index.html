@@ -1642,6 +1642,11 @@ html{color-scheme:dark!important;}
 .resume-actions-row{
   display:grid;grid-template-columns:1fr 1fr;gap:10px;
 }
+[data-owner-only]{display:none !important;}
+body.owner-mode [data-owner-only]{display:inline-flex !important;}
+body.owner-mode .sidenav-cv-btn[data-owner-only]{display:flex !important;}
+.resume-actions-row{grid-template-columns:1fr;}
+body.owner-mode .resume-actions-row{grid-template-columns:1fr 1fr;}
 .btn.subtle-owner{
   background:rgba(34,211,200,.06);border-color:rgba(34,211,200,.28);color:var(--teal);
   font-size:11.5px;padding:10px 14px;
@@ -1849,7 +1854,7 @@ html{color-scheme:dark!important;}
       <div class="row"><span>AVAILABILITY</span><span style="color:var(--ok)"><span class="avail-dot"></span>OPEN TO WORK</span></div>
       <div class="row"><span>LOCAL TIME</span><span data-clock>--:--:--</span></div>
       <div class="row"><span>BASE</span><span>SOHAG, EG</span></div>
-      <button type="button" class="sidenav-cv-btn" data-open-cv-manager title="Upload & publish updated CV">⬆ Update CV</button>
+      <button type="button" class="sidenav-cv-btn" data-open-cv-manager data-owner-only title="Upload & publish updated CV">⬆ Update CV</button>
     </div>
   </aside>
 
@@ -2983,7 +2988,7 @@ html{color-scheme:dark!important;}
               <a class="btn primary" href="Fady_Mamdouh_CV.pdf" data-cv-download download="Fady_Mamdouh_CV.pdf" style="width:100%;justify-content:center;">&#11015; Download CV</a>
               <div class="resume-actions-row">
                 <button type="button" class="btn" data-open-cv-preview style="width:100%;justify-content:center;">👁 Preview CV</button>
-                <button type="button" class="btn subtle-owner" data-open-cv-manager style="width:100%;justify-content:center;" title="Upload a new CV and auto-publish to GitHub">⬆ Update CV</button>
+                <button type="button" class="btn subtle-owner" data-open-cv-manager data-owner-only style="width:100%;justify-content:center;" title="Upload a new CV and auto-publish to GitHub">⬆ Update CV</button>
               </div>
             </div>
           </div>
@@ -3086,8 +3091,11 @@ html{color-scheme:dark!important;}
 <div class="cv-modal-backdrop" id="cvManagerModal" role="dialog" aria-modal="true" aria-label="Update CV">
   <div class="cv-modal">
     <div class="cv-modal-head">
-      <h3>⬆ Live CV Manager <span class="badge accent" style="font-size:9.5px;">Auto-Sync</span></h3>
-      <button type="button" class="cv-modal-close" data-close-modal="cvManagerModal" aria-label="Close CV Manager">&#10005;</button>
+      <h3>⬆ Live CV Manager <span class="badge accent" style="font-size:9.5px;">Owner Only</span></h3>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" class="btn" id="cvLockOwnerBtn" style="padding:6px 10px;font-size:11px;" title="Hide Update CV buttons on this browser">🔒 Hide Mode</button>
+        <button type="button" class="cv-modal-close" data-close-modal="cvManagerModal" aria-label="Close CV Manager">&#10005;</button>
+      </div>
     </div>
     <div class="cv-modal-body">
       <div class="cv-dropzone" id="cvDropzone" tabindex="0" role="button" aria-label="Choose updated CV PDF">
@@ -4147,6 +4155,73 @@ var EMBEDDED_CV_B64 = "JVBERi0xLjcNCiW1tbW1DQoxIDAgb2JqDQo8PC9UeXBlL0NhdGFsb2cvU
       }));
     }catch(e){}
   }
+
+  /* ---------- Owner-only stealth mode (hidden from all visitors) ---------- */
+  function setOwnerMode(enabled, silent){
+    try{
+      if(enabled) localStorage.setItem("fady_owner_mode", "1");
+      else localStorage.removeItem("fady_owner_mode");
+    }catch(e){}
+    document.body.classList.toggle("owner-mode", !!enabled);
+    if(!silent) showToast(enabled ? "Owner Mode unlocked on this device" : "Owner Mode hidden");
+  }
+  function openCvManagerModal(){
+    loadGhSettings();
+    if(statusMsg) statusMsg.className = "cv-status-msg";
+    openModal("cvManagerModal");
+  }
+  (function initOwnerMode(){
+    var params = new URLSearchParams(location.search || "");
+    var isOwnerParam = params.get("owner") === "1" || params.get("admin") === "1" || location.hash === "#admin-cv";
+    var savedOwner = false;
+    try{
+      savedOwner = localStorage.getItem("fady_owner_mode") === "1";
+      if(!savedOwner){
+        var ghCfg = JSON.parse(localStorage.getItem("fady_cv_gh_cfg") || "{}");
+        if(ghCfg && ghCfg.token) savedOwner = true;
+      }
+    }catch(e){}
+    if(isOwnerParam){
+      setOwnerMode(true, true);
+      if(history.replaceState){
+        var cleanUrl = location.pathname + (location.hash === "#admin-cv" ? "" : location.hash);
+        history.replaceState(null, "", cleanUrl);
+      }
+      setTimeout(openCvManagerModal, 350);
+    } else if(savedOwner){
+      document.body.classList.add("owner-mode");
+    }
+    // Keyboard shortcut: Ctrl + Shift + U (or Alt + Shift + U)
+    document.addEventListener("keydown", function(e){
+      if((e.ctrlKey || e.altKey) && e.shiftKey && (e.key === "U" || e.key === "u")){
+        e.preventDefault();
+        setOwnerMode(true, true);
+        openCvManagerModal();
+      }
+    });
+    // Secret 5-tap on footer copyright text
+    var footerEl = document.querySelector(".footer");
+    if(footerEl){
+      var tapCount = 0, tapTimer = null;
+      footerEl.addEventListener("click", function(){
+        tapCount++;
+        clearTimeout(tapTimer);
+        tapTimer = setTimeout(function(){ tapCount = 0; }, 1600);
+        if(tapCount >= 5){
+          tapCount = 0;
+          setOwnerMode(true, false);
+          openCvManagerModal();
+        }
+      });
+    }
+    var lockBtn = document.getElementById("cvLockOwnerBtn");
+    if(lockBtn){
+      lockBtn.addEventListener("click", function(){
+        setOwnerMode(false, false);
+        closeModal("cvManagerModal");
+      });
+    }
+  })();
 
   document.querySelectorAll("[data-open-cv-manager]").forEach(function(btn){
     btn.addEventListener("click", function(){
