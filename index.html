@@ -4191,9 +4191,10 @@ var EMBEDDED_CV_B64 = "JVBERi0xLjcNCiW1tbW1DQoxIDAgb2JqDQo8PC9UeXBlL0NhdGFsb2cvU
     } else if(savedOwner){
       document.body.classList.add("owner-mode");
     }
-    // Keyboard shortcut: Ctrl + Shift + U (or Alt + Shift + U)
+    // Keyboard shortcut: Alt + Shift + C (or Ctrl + Alt + M) — avoids Edge Read Aloud (Ctrl+Shift+U)
     document.addEventListener("keydown", function(e){
-      if((e.ctrlKey || e.altKey) && e.shiftKey && (e.key === "U" || e.key === "u")){
+      var k = (e.key || "").toLowerCase();
+      if((e.altKey && e.shiftKey && k === "c") || (e.ctrlKey && e.altKey && k === "m")){
         e.preventDefault();
         setOwnerMode(true, true);
         openCvManagerModal();
