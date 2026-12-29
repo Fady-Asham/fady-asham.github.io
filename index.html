@@ -1854,8 +1854,6 @@ body.owner-mode .resume-actions-row{grid-template-columns:1fr 1fr;}
       <div class="row"><span>AVAILABILITY</span><span style="color:var(--ok)"><span class="avail-dot"></span>OPEN TO WORK</span></div>
       <div class="row"><span>LOCAL TIME</span><span data-clock>--:--:--</span></div>
       <div class="row"><span>BASE</span><span>SOHAG, EG</span></div>
-      <a class="sidenav-cv-btn" href="admin.html" data-owner-only title="Open Full Portfolio Dashboard CMS" style="text-decoration:none;">🎛️ Open Dashboard</a>
-      <button type="button" class="sidenav-cv-btn" data-open-cv-manager data-owner-only title="Upload & publish updated CV">⬆ Update CV</button>
     </div>
   </aside>
 
@@ -2989,7 +2987,6 @@ body.owner-mode .resume-actions-row{grid-template-columns:1fr 1fr;}
               <a class="btn primary" href="Fady_Mamdouh_CV.pdf" data-cv-download download="Fady_Mamdouh_CV.pdf" style="width:100%;justify-content:center;">&#11015; Download CV</a>
               <div class="resume-actions-row">
                 <button type="button" class="btn" data-open-cv-preview style="width:100%;justify-content:center;">👁 Preview CV</button>
-                <button type="button" class="btn subtle-owner" data-open-cv-manager data-owner-only style="width:100%;justify-content:center;" title="Upload a new CV and auto-publish to GitHub">⬆ Update CV</button>
               </div>
             </div>
           </div>
@@ -3085,93 +3082,6 @@ body.owner-mode .resume-actions-row{grid-template-columns:1fr 1fr;}
       </div>
     </div>
     <iframe class="cv-preview-frame" id="cvPreviewFrame" title="CV PDF Preview"></iframe>
-  </div>
-</div>
-
-<!-- ============ LIVE CV MANAGER & GITHUB AUTO-PUBLISHER MODAL ============ -->
-<div class="cv-modal-backdrop" id="cvManagerModal" role="dialog" aria-modal="true" aria-label="Update CV">
-  <div class="cv-modal">
-    <div class="cv-modal-head">
-      <h3>⬆ Live CV Manager <span class="badge accent" style="font-size:9.5px;">Owner Only</span></h3>
-      <div style="display:flex;align-items:center;gap:8px;">
-        <button type="button" class="btn" id="cvLockOwnerBtn" style="padding:6px 10px;font-size:11px;" title="Hide Update CV buttons on this browser">🔒 Hide Mode</button>
-        <button type="button" class="cv-modal-close" data-close-modal="cvManagerModal" aria-label="Close CV Manager">&#10005;</button>
-      </div>
-    </div>
-    <div class="cv-modal-body">
-      <div class="cv-dropzone" id="cvDropzone" tabindex="0" role="button" aria-label="Choose updated CV PDF">
-        <input type="file" id="cvFileInput" accept="application/pdf,.pdf" hidden>
-        <div class="dz-title">Drop your updated CV (PDF) here, or click to browse</div>
-        <div class="dz-sub">Instantly updates all download &amp; preview links across the portfolio</div>
-      </div>
-      <div class="cv-selected-file" id="cvSelectedFile">
-        <span id="cvSelectedName">No file selected</span>
-        <button type="button" class="btn" id="cvPreviewNewBtn" style="padding:5px 10px;font-size:11px;">👁 Preview</button>
-      </div>
-
-      <div class="cv-field">
-        <label for="cvVersionLabel">Updated Label (shown on site)</label>
-        <input type="text" id="cvVersionLabel" placeholder="e.g. Dec 2026">
-      </div>
-
-      <div class="cv-tabs" role="tablist">
-        <button type="button" class="cv-tab active" data-cv-tab="github">🚀 Publish to GitHub (Live Link)</button>
-        <button type="button" class="cv-tab" data-cv-tab="local">💾 Local / Export HTML</button>
-      </div>
-
-      <!-- TAB 1: GITHUB AUTO-PUBLISH -->
-      <div id="cvTabGithub" style="display:flex;flex-direction:column;gap:12px;">
-        <div class="cv-field-grid">
-          <div class="cv-field">
-            <label for="ghOwner">GitHub Username</label>
-            <input type="text" id="ghOwner" placeholder="e.g. fady-mamdouh" autocomplete="username">
-          </div>
-          <div class="cv-field">
-            <label for="ghRepo">Repository Name</label>
-            <input type="text" id="ghRepo" placeholder="e.g. portfolio" autocomplete="off">
-          </div>
-        </div>
-        <div class="cv-field-grid">
-          <div class="cv-field">
-            <label for="ghBranch">Branch</label>
-            <input type="text" id="ghBranch" value="main" placeholder="main">
-          </div>
-          <div class="cv-field">
-            <label for="ghToken">GitHub Token (Saved on your device only)</label>
-            <input type="password" id="ghToken" placeholder="github_pat_..." autocomplete="off">
-          </div>
-        </div>
-
-        <details class="cv-help-box">
-          <summary>First-time setup? Get your GitHub Token in 30 seconds (one-time only)</summary>
-          <ol>
-            <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Fine-Grained Token Settings</a>.</li>
-            <li>Under <b>Repository access</b>, select <b>Only select repositories</b> &rarr; pick your portfolio repo.</li>
-            <li>Under <b>Permissions &rarr; Repository permissions</b>, set <b>Contents</b> to <b>Read and write</b>, then generate &amp; paste the token above.</li>
-            <li>Your token is stored <b>only in your own browser</b> (never in code). Next time, just drop a PDF and click Publish!</li>
-          </ol>
-        </details>
-
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="btn primary" id="cvPublishGithubBtn" style="flex:1;justify-content:center;">🚀 Publish CV to Live Link</button>
-          <button type="button" class="btn" id="cvClearTokenBtn" title="Clear saved token from this browser">Clear Token</button>
-        </div>
-      </div>
-
-      <!-- TAB 2: LOCAL PREVIEW & STANDALONE EXPORT -->
-      <div id="cvTabLocal" style="display:none;flex-direction:column;gap:12px;">
-        <p style="font-size:12.5px;color:var(--text-dim);line-height:1.6;">
-          Save the new CV locally in this browser for instant preview, or export a single standalone <code>index.html</code> file with your new CV already embedded inside it.
-        </p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="btn primary" id="cvSaveLocalBtn" style="flex:1;justify-content:center;">💾 Apply Locally Now</button>
-          <button type="button" class="btn" id="cvExportHtmlBtn" style="flex:1;justify-content:center;">📦 Export Standalone index.html</button>
-        </div>
-        <button type="button" class="btn" id="cvResetLocalBtn" style="justify-content:center;font-size:11.5px;">↺ Reset to Hosted CV</button>
-      </div>
-
-      <div class="cv-status-msg" id="cvStatusMsg" role="status"></div>
-    </div>
   </div>
 </div>
 
@@ -4091,7 +4001,6 @@ var EMBEDDED_CV_B64 = "JVBERi0xLjcNCiW1tbW1DQoxIDAgb2JqDQo8PC9UeXBlL0NhdGFsb2cvU
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape"){
       closeModal("cvPreviewModal");
-      closeModal("cvManagerModal");
     }
   });
 
@@ -4106,339 +4015,6 @@ var EMBEDDED_CV_B64 = "JVBERi0xLjcNCiW1tbW1DQoxIDAgb2JqDQo8PC9UeXBlL0NhdGFsb2cvU
     btn.addEventListener("click", function(){ openCvPreview(); });
   });
 
-  /* CV Manager Modal */
-  var dropzone = document.getElementById("cvDropzone");
-  var fileInput = document.getElementById("cvFileInput");
-  var selectedBox = document.getElementById("cvSelectedFile");
-  var selectedName = document.getElementById("cvSelectedName");
-  var previewNewBtn = document.getElementById("cvPreviewNewBtn");
-  var versionLabelInput = document.getElementById("cvVersionLabel");
-  var ghOwnerInput = document.getElementById("ghOwner");
-  var ghRepoInput = document.getElementById("ghRepo");
-  var ghBranchInput = document.getElementById("ghBranch");
-  var ghTokenInput = document.getElementById("ghToken");
-  var statusMsg = document.getElementById("cvStatusMsg");
-
-  function setStatus(type, htmlText){
-    if(!statusMsg) return;
-    statusMsg.className = "cv-status-msg show " + type;
-    statusMsg.innerHTML = htmlText;
-  }
-
-  /* Auto-detect GitHub Pages owner/repo + restore saved settings */
-  function loadGhSettings(){
-    var saved = {};
-    try{ saved = JSON.parse(localStorage.getItem("fady_cv_gh_cfg") || "{}"); }catch(e){}
-    var host = location.hostname || "";
-    var autoOwner = "", autoRepo = "";
-    if(host.endsWith(".github.io")){
-      autoOwner = host.replace(".github.io", "");
-      var seg = (location.pathname || "/").split("/").filter(Boolean)[0];
-      autoRepo = seg || (autoOwner + ".github.io");
-    }
-    if(ghOwnerInput) ghOwnerInput.value = saved.owner || autoOwner || "";
-    if(ghRepoInput) ghRepoInput.value = saved.repo || autoRepo || "";
-    if(ghBranchInput) ghBranchInput.value = saved.branch || "main";
-    if(ghTokenInput) ghTokenInput.value = saved.token || "";
-    if(versionLabelInput && !versionLabelInput.value){
-      var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-      var d = new Date();
-      versionLabelInput.value = months[d.getMonth()] + " " + d.getFullYear();
-    }
-  }
-  function saveGhSettings(){
-    try{
-      localStorage.setItem("fady_cv_gh_cfg", JSON.stringify({
-        owner: ghOwnerInput ? ghOwnerInput.value.trim() : "",
-        repo: ghRepoInput ? ghRepoInput.value.trim() : "",
-        branch: ghBranchInput ? ghBranchInput.value.trim() || "main" : "main",
-        token: ghTokenInput ? ghTokenInput.value.trim() : ""
-      }));
-    }catch(e){}
-  }
-
-  /* ---------- Owner-only stealth mode (hidden from all visitors) ---------- */
-  function setOwnerMode(enabled, silent){
-    try{
-      if(enabled) localStorage.setItem("fady_owner_mode", "1");
-      else localStorage.removeItem("fady_owner_mode");
-    }catch(e){}
-    document.body.classList.toggle("owner-mode", !!enabled);
-    if(!silent) showToast(enabled ? "Owner Mode unlocked on this device" : "Owner Mode hidden");
-  }
-  function openCvManagerModal(){
-    loadGhSettings();
-    if(statusMsg) statusMsg.className = "cv-status-msg";
-    openModal("cvManagerModal");
-  }
-  (function initOwnerMode(){
-    var params = new URLSearchParams(location.search || "");
-    var isOwnerParam = params.get("owner") === "1" || params.get("admin") === "1" || location.hash === "#admin-cv";
-    var savedOwner = false;
-    try{
-      savedOwner = localStorage.getItem("fady_owner_mode") === "1";
-      if(!savedOwner){
-        var ghCfg = JSON.parse(localStorage.getItem("fady_cv_gh_cfg") || "{}");
-        if(ghCfg && ghCfg.token) savedOwner = true;
-      }
-    }catch(e){}
-    if(isOwnerParam){
-      setOwnerMode(true, true);
-      if(history.replaceState){
-        var cleanUrl = location.pathname + (location.hash === "#admin-cv" ? "" : location.hash);
-        history.replaceState(null, "", cleanUrl);
-      }
-      setTimeout(openCvManagerModal, 350);
-    } else if(savedOwner){
-      document.body.classList.add("owner-mode");
-    }
-    // Keyboard shortcut: Alt + Shift + C (or Ctrl + Alt + M) — avoids Edge Read Aloud (Ctrl+Shift+U)
-    document.addEventListener("keydown", function(e){
-      var k = (e.key || "").toLowerCase();
-      if((e.altKey && e.shiftKey && k === "c") || (e.ctrlKey && e.altKey && k === "m")){
-        e.preventDefault();
-        setOwnerMode(true, true);
-        openCvManagerModal();
-      }
-    });
-    // Secret 5-tap on footer copyright text
-    var footerEl = document.querySelector(".footer");
-    if(footerEl){
-      var tapCount = 0, tapTimer = null;
-      footerEl.addEventListener("click", function(){
-        tapCount++;
-        clearTimeout(tapTimer);
-        tapTimer = setTimeout(function(){ tapCount = 0; }, 1600);
-        if(tapCount >= 5){
-          tapCount = 0;
-          setOwnerMode(true, false);
-          openCvManagerModal();
-        }
-      });
-    }
-    var lockBtn = document.getElementById("cvLockOwnerBtn");
-    if(lockBtn){
-      lockBtn.addEventListener("click", function(){
-        setOwnerMode(false, false);
-        closeModal("cvManagerModal");
-      });
-    }
-  })();
-
-  document.querySelectorAll("[data-open-cv-manager]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      loadGhSettings();
-      if(statusMsg) statusMsg.className = "cv-status-msg";
-      openModal("cvManagerModal");
-    });
-  });
-
-  /* Tabs inside CV Manager */
-  document.querySelectorAll("[data-cv-tab]").forEach(function(tab){
-    tab.addEventListener("click", function(){
-      var target = tab.getAttribute("data-cv-tab");
-      document.querySelectorAll("[data-cv-tab]").forEach(function(t){ t.classList.toggle("active", t === tab); });
-      document.getElementById("cvTabGithub").style.display = target === "github" ? "flex" : "none";
-      document.getElementById("cvTabLocal").style.display = target === "local" ? "flex" : "none";
-    });
-  });
-
-  function handleSelectedFile(file){
-    if(!file) return;
-    if(file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")){
-      setStatus("err", "Please select a valid PDF (.pdf) file.");
-      return;
-    }
-    if(file.size > 15 * 1024 * 1024){
-      setStatus("err", "File is larger than 15 MB. Please compress the PDF first.");
-      return;
-    }
-    pendingFile = file;
-    var reader = new FileReader();
-    reader.onload = function(){
-      var res = String(reader.result || "");
-      pendingB64 = res.indexOf(",") > -1 ? res.split(",")[1] : res;
-      if(selectedName) selectedName.textContent = "✓ " + file.name + " (" + formatKB(file.size) + ")";
-      if(selectedBox) selectedBox.classList.add("show");
-      setStatus("info", "Ready to publish: <b>" + file.name + "</b> (" + formatKB(file.size) + ")");
-    };
-    reader.readAsDataURL(file);
-  }
-
-  if(dropzone && fileInput){
-    dropzone.addEventListener("click", function(){ fileInput.click(); });
-    dropzone.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " ") fileInput.click(); });
-    fileInput.addEventListener("change", function(){ if(fileInput.files[0]) handleSelectedFile(fileInput.files[0]); });
-    dropzone.addEventListener("dragover", function(e){ e.preventDefault(); dropzone.classList.add("dragover"); });
-    dropzone.addEventListener("dragleave", function(){ dropzone.classList.remove("dragover"); });
-    dropzone.addEventListener("drop", function(e){
-      e.preventDefault(); dropzone.classList.remove("dragover");
-      if(e.dataTransfer.files[0]) handleSelectedFile(e.dataTransfer.files[0]);
-    });
-  }
-  if(previewNewBtn){
-    previewNewBtn.addEventListener("click", function(){
-      if(!pendingB64) return;
-      openCvPreview(b64ToBlobUrl(pendingB64));
-    });
-  }
-
-  /* GitHub Contents API helper */
-  async function ghPutFile(owner, repo, branch, token, path, contentB64, message){
-    var apiBase = "https://api.github.com/repos/" + encodeURIComponent(owner) + "/" + encodeURIComponent(repo) + "/contents/" + path;
-    var headers = {
-      "Authorization": "Bearer " + token,
-      "Accept": "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28"
-    };
-    var sha = null;
-    var getRes = await fetch(apiBase + "?ref=" + encodeURIComponent(branch), { headers: headers });
-    if(getRes.ok){
-      var existing = await getRes.json();
-      sha = existing.sha;
-    }
-    var body = { message: message, content: contentB64, branch: branch };
-    if(sha) body.sha = sha;
-    var putRes = await fetch(apiBase, {
-      method: "PUT",
-      headers: Object.assign({"Content-Type": "application/json"}, headers),
-      body: JSON.stringify(body)
-    });
-    if(!putRes.ok){
-      var errData = await putRes.json().catch(function(){ return {}; });
-      throw new Error(errData.message || ("GitHub API error " + putRes.status));
-    }
-    return await putRes.json();
-  }
-
-  var publishBtn = document.getElementById("cvPublishGithubBtn");
-  if(publishBtn){
-    publishBtn.addEventListener("click", async function(){
-      if(!pendingFile || !pendingB64){
-        setStatus("err", "Please select a new PDF CV file first.");
-        return;
-      }
-      var owner = ghOwnerInput.value.trim();
-      var repo = ghRepoInput.value.trim();
-      var branch = ghBranchInput.value.trim() || "main";
-      var token = ghTokenInput.value.trim();
-      if(!owner || !repo || !token){
-        setStatus("err", "Please enter GitHub Username, Repository Name, and your Fine-Grained Token.");
-        return;
-      }
-      saveGhSettings();
-      publishBtn.disabled = true;
-      publishBtn.textContent = "⏳ Uploading to GitHub...";
-      try{
-        var label = (versionLabelInput.value || "").trim() || "Updated";
-        var nowTs = Math.floor(Date.now() / 1000);
-        setStatus("info", "Step 1/2: Uploading <b>Fady_Mamdouh_CV.pdf</b> to GitHub...");
-        var pdfCommit = await ghPutFile(owner, repo, branch, token, "Fady_Mamdouh_CV.pdf", pendingB64, "Update CV (" + label + ")");
-
-        setStatus("info", "Step 2/2: Updating <b>cv-meta.json</b>...");
-        var newMeta = {
-          filename: "Fady_Mamdouh_CV.pdf",
-          updatedLabel: label,
-          updatedAt: new Date().toISOString().slice(0, 10),
-          sizeBytes: pendingFile.size,
-          version: nowTs
-        };
-        var metaB64 = btoa(unescape(encodeURIComponent(JSON.stringify(newMeta, null, 2))));
-        await ghPutFile(owner, repo, branch, token, "cv-meta.json", metaB64, "Update cv-meta.json (" + label + ")");
-
-        // Apply immediately on current page & cache in IndexedDB
-        await idbSet("override", { b64: pendingB64, meta: newMeta, version: nowTs });
-        if(currentCvBlobUrl) URL.revokeObjectURL(currentCvBlobUrl);
-        currentCvBlobUrl = b64ToBlobUrl(pendingB64);
-        applyCvToPage(currentCvBlobUrl, newMeta);
-
-        var commitUrl = pdfCommit && pdfCommit.commit && pdfCommit.commit.html_url ? pdfCommit.commit.html_url : "";
-        setStatus("ok", "✓ Published to GitHub! Your live portfolio link will automatically serve the new CV within ~30–60 seconds." + (commitUrl ? ' <a href="' + commitUrl + '" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:underline;">View commit ↗</a>' : ""));
-        showToast("CV published to GitHub successfully!");
-      }catch(err){
-        setStatus("err", "Publish failed: " + err.message + "<br><small>Check that your token has <b>Contents: Read and write</b> permission on <b>" + owner + "/" + repo + "</b>.</small>");
-      }finally{
-        publishBtn.disabled = false;
-        publishBtn.textContent = "🚀 Publish CV to Live Link";
-      }
-    });
-  }
-
-  var clearTokenBtn = document.getElementById("cvClearTokenBtn");
-  if(clearTokenBtn){
-    clearTokenBtn.addEventListener("click", function(){
-      localStorage.removeItem("fady_cv_gh_cfg");
-      if(ghTokenInput) ghTokenInput.value = "";
-      setStatus("info", "Saved GitHub token cleared from this browser.");
-      showToast("Token cleared");
-    });
-  }
-
-  /* Local Apply & Standalone HTML Export */
-  var saveLocalBtn = document.getElementById("cvSaveLocalBtn");
-  if(saveLocalBtn){
-    saveLocalBtn.addEventListener("click", async function(){
-      if(!pendingFile || !pendingB64){
-        setStatus("err", "Please select a PDF file first.");
-        return;
-      }
-      var label = (versionLabelInput.value || "").trim() || "Updated";
-      var nowTs = Math.floor(Date.now() / 1000);
-      var newMeta = {
-        filename: pendingFile.name || "Fady_Mamdouh_CV.pdf",
-        updatedLabel: label,
-        updatedAt: new Date().toISOString().slice(0, 10),
-        sizeBytes: pendingFile.size,
-        version: nowTs
-      };
-      await idbSet("override", { b64: pendingB64, meta: newMeta, version: nowTs });
-      if(currentCvBlobUrl) URL.revokeObjectURL(currentCvBlobUrl);
-      currentCvBlobUrl = b64ToBlobUrl(pendingB64);
-      applyCvToPage(currentCvBlobUrl, newMeta);
-      setStatus("ok", "✓ New CV applied locally! All Download & Preview buttons on this page now use it.");
-      showToast("CV updated locally!");
-    });
-  }
-
-  var exportHtmlBtn = document.getElementById("cvExportHtmlBtn");
-  if(exportHtmlBtn){
-    exportHtmlBtn.addEventListener("click", function(){
-      if(!pendingFile || !pendingB64){
-        setStatus("err", "Please select a PDF file first.");
-        return;
-      }
-      var label = (versionLabelInput.value || "").trim() || "Updated";
-      var newMeta = {
-        filename: "Fady_Mamdouh_CV.pdf",
-        updatedLabel: label,
-        updatedAt: new Date().toISOString().slice(0, 10),
-        sizeBytes: pendingFile.size,
-        version: Math.floor(Date.now() / 1000)
-      };
-      var docStr = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      docStr = docStr.replace(/var EMBEDDED_CV_B64 = "[^"]*";/, 'var EMBEDDED_CV_B64 = "' + pendingB64 + '";');
-      docStr = docStr.replace(/var DEFAULT_CV_META = \{[^}]*\};/, 'var DEFAULT_CV_META = ' + JSON.stringify(newMeta) + ';');
-      var blob = new Blob([docStr], { type: "text/html;charset=utf-8" });
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "index.html";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setStatus("ok", "✓ Downloaded standalone <b>index.html</b> with your new CV embedded!");
-      showToast("Standalone index.html exported!");
-    });
-  }
-
-  var resetLocalBtn = document.getElementById("cvResetLocalBtn");
-  if(resetLocalBtn){
-    resetLocalBtn.addEventListener("click", async function(){
-      await idbDel("override");
-      await initCvSource();
-      setStatus("info", "Reset to the hosted/default CV.");
-      showToast("Reset to default CV");
-    });
-  }
 })();
 </script>
 
@@ -4446,7 +4022,7 @@ var EMBEDDED_CV_B64 = "JVBERi0xLjcNCiW1tbW1DQoxIDAgb2JqDQo8PC9UeXBlL0NhdGFsb2cvU
 <script>
 /* ============================================================
    LIVE PORTFOLIO CMS HYDRATION ENGINE (reads portfolio-data.json
-   + localStorage draft + real-time postMessage from admin.html)
+   + live preview bridge)
    ============================================================ */
 (function(){
   "use strict";
@@ -4818,7 +4394,7 @@ var EMBEDDED_CV_B64 = "JVBERi0xLjcNCiW1tbW1DQoxIDAgb2JqDQo8PC9UeXBlL0NhdGFsb2cvU
   (async function loadLiveData(){
     var localDraft = null;
     try{
-      if(isPreviewFrame || localStorage.getItem("fady_owner_mode") === "1"){
+      if(false){
         var raw = localStorage.getItem("fady_portfolio_draft");
         if(raw) localDraft = JSON.parse(raw);
       }
