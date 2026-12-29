@@ -1854,6 +1854,7 @@ body.owner-mode .resume-actions-row{grid-template-columns:1fr 1fr;}
       <div class="row"><span>AVAILABILITY</span><span style="color:var(--ok)"><span class="avail-dot"></span>OPEN TO WORK</span></div>
       <div class="row"><span>LOCAL TIME</span><span data-clock>--:--:--</span></div>
       <div class="row"><span>BASE</span><span>SOHAG, EG</span></div>
+      <a class="sidenav-cv-btn" href="admin.html" data-owner-only title="Open Full Portfolio Dashboard CMS" style="text-decoration:none;">🎛️ Open Dashboard</a>
       <button type="button" class="sidenav-cv-btn" data-open-cv-manager data-owner-only title="Upload & publish updated CV">⬆ Update CV</button>
     </div>
   </aside>
@@ -4438,6 +4439,407 @@ var EMBEDDED_CV_B64 = "JVBERi0xLjcNCiW1tbW1DQoxIDAgb2JqDQo8PC9UeXBlL0NhdGFsb2cvU
       showToast("Reset to default CV");
     });
   }
+})();
+</script>
+
+
+<script>
+/* ============================================================
+   LIVE PORTFOLIO CMS HYDRATION ENGINE (reads portfolio-data.json
+   + localStorage draft + real-time postMessage from admin.html)
+   ============================================================ */
+(function(){
+  "use strict";
+
+  var isPreviewFrame = new URLSearchParams(location.search || "").get("preview") === "1";
+
+  /* Snapshot embedded inline images before hydration modifies DOM */
+  var INLINE_ASSETS = {};
+  (function captureInlineAssets(){
+    var hp = document.querySelector(".hero-photo img");
+    if(hp && hp.src) INLINE_ASSETS["inline:hero-photo"] = hp.src;
+    document.querySelectorAll("#education .edu-logo-box img").forEach(function(img, i){
+      if(img.src) INLINE_ASSETS["inline:edu-" + i] = img.src;
+    });
+    document.querySelectorAll("#certificates .cert-card").forEach(function(card, i){
+      var lb = card.getAttribute("data-lightbox") || "";
+      if(lb.indexOf("data:image") === 0) INLINE_ASSETS["inline:cert-" + i] = lb;
+    });
+  })();
+
+  function resolveAnyImg(key){
+    if(!key) return "";
+    if(INLINE_ASSETS[key]) return INLINE_ASSETS[key];
+    if(/^(data:|https?:|blob:|\/|assets\/)/i.test(key)) return key;
+    if(typeof ASSET_MAP !== "undefined" && ASSET_MAP[key]) return ASSET_MAP[key];
+    return key;
+  }
+
+  function esc(str){
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  var SKILL_ICONS = [
+    '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="1.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M9 12h6M9 15.5h4"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><path d="M12 3.5v3M12 17.5v3M20.5 12h-3M6.5 12h-3M17.6 6.4l-2.1 2.1M8.5 15.5l-2.1 2.1M17.6 17.6l-2.1-2.1M8.5 8.5 6.4 6.4"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-7L14 19l2.5-7H21"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/></svg>'
+  ];
+
+  function bindTilt(root){
+    if(!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if(document.body.classList.contains("no-tilt")) return;
+    (root || document).querySelectorAll("[data-tilt]").forEach(function(card){
+      if(card.dataset.tiltBound) return;
+      card.dataset.tiltBound = "1";
+      var maxTilt = card.classList.contains("hero-photo-wrap") ? 7 : 5;
+      card.addEventListener("mousemove", function(e){
+        if(document.body.classList.contains("no-tilt")) return;
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = "perspective(900px) rotateX(" + (-py * maxTilt) + "deg) rotateY(" + (px * maxTilt) + "deg) translateY(-4px)";
+      }, { passive: true });
+      card.addEventListener("mouseleave", function(){ card.style.transform = ""; });
+    });
+  }
+
+  function applyPortfolioData(d){
+    if(!d || typeof d !== "object") return;
+    window.__PORTFOLIO_DATA__ = d;
+
+    /* 1. Theme & Motion */
+    if(d.theme){
+      var rootStyle = document.documentElement.style;
+      if(d.theme.accent) rootStyle.setProperty("--accent", d.theme.accent);
+      if(d.theme.teal) rootStyle.setProperty("--teal", d.theme.teal);
+      var canvas = document.getElementById("heroCanvas");
+      if(canvas) canvas.style.display = d.theme.particles === false ? "none" : "";
+      document.body.classList.toggle("no-tilt", d.theme.tilt3d === false);
+      if(d.theme.bootLoader === false){
+        var bl = document.querySelector("[data-boot-loader]");
+        if(bl) bl.remove();
+      }
+    }
+
+    /* 2. Hero & Sidebar Brand */
+    if(d.hero){
+      var h = d.hero;
+      var bn = document.querySelector(".brand-row .name");
+      if(bn && h.brandName) bn.textContent = h.brandName;
+      var br = document.querySelector(".brand-row .role");
+      if(br && h.brandRole) br.textContent = h.brandRole;
+      var footerRows = document.querySelectorAll(".sidenav-footer .row");
+      if(footerRows[0] && h.availability){
+        var sp = footerRows[0].querySelector("span:last-child");
+        if(sp) sp.innerHTML = '<span class="avail-dot"></span>' + esc(h.availability);
+      }
+      if(footerRows[2] && h.baseLocation){
+        var bp = footerRows[2].querySelector("span:last-child");
+        if(bp) bp.textContent = h.baseLocation;
+      }
+      var h1 = document.querySelector("#home h1");
+      if(h1 && (h.headlinePrefix || h.headlineAccent1)){
+        h1.innerHTML = esc(h.headlinePrefix || "") +
+          '<span class="accent">' + esc(h.headlineAccent1 || "") + '</span>' +
+          esc(h.headlineMid || "") +
+          '<span class="accent">' + esc(h.headlineAccent2 || "") + '</span>' +
+          esc(h.headlineSuffix || "");
+      }
+      var lede = document.querySelector("#home .hero-lede");
+      if(lede && h.lede) lede.textContent = h.lede;
+      if(Array.isArray(h.roles) && h.roles.length){
+        var rc = document.querySelector("[data-role-cycler]");
+        if(rc) rc.textContent = h.roles[0];
+      }
+      var statsWrap = document.querySelector("#home .hero-stats");
+      if(statsWrap && Array.isArray(h.stats) && h.stats.length){
+        statsWrap.innerHTML = h.stats.map(function(s){
+          return '<div class="hero-stat"><div class="v">' + esc(s.value) + '</div><div class="l">' + esc(s.label) + '</div></div>';
+        }).join("");
+      }
+      var pName = document.querySelector(".hero-photo-info h3");
+      if(pName && h.portraitName) pName.textContent = h.portraitName;
+      var pSub = document.querySelector(".hero-photo-info .subtitle");
+      if(pSub && h.portraitSubtitle) pSub.textContent = h.portraitSubtitle;
+      var pTag = document.querySelector(".hero-photo-info .tagline");
+      if(pTag && h.portraitTagline) pTag.textContent = h.portraitTagline;
+      var pImg = document.querySelector(".hero-photo img");
+      if(pImg && h.portraitImg){
+        var resolvedP = resolveAnyImg(h.portraitImg);
+        if(resolvedP) pImg.src = resolvedP;
+      }
+      var htK = document.querySelector(".hero-telemetry .ht-k");
+      var htV = document.querySelector(".hero-telemetry .ht-v");
+      if(htK && h.telemetryLabel) htK.textContent = h.telemetryLabel;
+      if(htV && h.telemetryValue) htV.textContent = h.telemetryValue;
+    }
+
+    /* 3. About */
+    if(d.about){
+      var ab = d.about;
+      var abH2 = document.querySelector("#about .section-head h2");
+      if(abH2 && ab.heading) abH2.textContent = ab.heading;
+      var idCard = document.querySelector("#about .identity-card");
+      if(idCard && Array.isArray(ab.identity)){
+        idCard.innerHTML = ab.identity.map(function(r){
+          return '<div class="row"><span class="k">' + esc(r.k) + '</span><span class="v">' + esc(r.v) + '</span></div>';
+        }).join("");
+      }
+      var abCopy = document.querySelector("#about .about-copy");
+      if(abCopy && Array.isArray(ab.paragraphs)){
+        var pHtml = ab.paragraphs.map(function(txt){ return "<p>" + esc(txt) + "</p>"; }).join("");
+        var cHtml = Array.isArray(ab.chips) ? '<div class="spec-chips">' + ab.chips.map(function(c){
+          return '<span class="spec-chip">' + esc(c) + '</span>';
+        }).join("") + '</div>' : "";
+        abCopy.innerHTML = pHtml + cHtml;
+      }
+    }
+
+    /* 4. Engineering Journey */
+    if(Array.isArray(d.journey)){
+      var tl = document.querySelector("#journey .timeline");
+      if(tl){
+        tl.innerHTML = d.journey.map(function(item){
+          var cls = "tl-item" + (item.type === "milestone" ? " milestone" : item.type === "current" ? " milestone tl-current" : "");
+          var tagHtml = "";
+          if(item.tag){
+            tagHtml = item.type === "current"
+              ? '<span class="tl-current-tag">' + esc(item.tag) + '</span>'
+              : '<span class="tl-milestone-tag">' + esc(item.tag) + '</span>';
+          }
+          return '<div class="' + cls + '"><span class="tl-dot"></span>' +
+            '<div class="tl-head">' + tagHtml + '<h4>' + esc(item.title) + '</h4><span class="period mono">' + esc(item.period) + '</span></div>' +
+            '<div class="tl-org">' + esc(item.org) + '</div>' +
+            '<div class="tl-desc">' + esc(item.desc) + '</div></div>';
+        }).join("");
+      }
+    }
+
+    /* 5. Education & Honors */
+    if(Array.isArray(d.education)){
+      var eduGrid = document.querySelector("#education .card-grid");
+      if(eduGrid){
+        eduGrid.innerHTML = d.education.map(function(ed){
+          var resolvedLogo = ed.logo ? resolveAnyImg(ed.logo) : "";
+          var logoHtml = resolvedLogo
+            ? '<span class="edu-logo-box"><img src="' + esc(resolvedLogo) + '" alt="' + esc(ed.title) + '" loading="lazy" decoding="async"></span>'
+            : '<span class="edu-logo-box mark" aria-hidden="true"><span>' + esc(ed.mark || "ED") + '</span></span>';
+          var bCls = "badge" + (ed.badgeStyle ? " " + esc(ed.badgeStyle) : "");
+          return '<div class="panel info-card">' +
+            '<div class="top-row"><div class="edu-title">' + logoHtml + '<h4>' + esc(ed.title) + '</h4></div><span class="' + bCls + '">' + esc(ed.badge || "COMPLETED") + '</span></div>' +
+            '<div class="org">' + esc(ed.org) + '</div>' +
+            '<div class="desc">' + esc(ed.desc) + '</div></div>';
+        }).join("");
+      }
+    }
+
+    /* 6. Technical Skills */
+    if(Array.isArray(d.skills)){
+      var skGrid = document.querySelector("[data-skills-grid]");
+      if(skGrid){
+        skGrid.innerHTML = d.skills.map(function(g, idx){
+          var ico = SKILL_ICONS[idx % SKILL_ICONS.length];
+          var tags = (g.tags || []).map(function(t){ return '<span class="skill-tag">' + esc(t) + '</span>'; }).join("");
+          return '<div class="panel skill-group" data-skill-cat="' + esc(g.category || "all") + '">' +
+            '<div class="top-row"><div class="code">' + esc(g.code || ("GRP-0" + (idx + 1))) + '</div><span class="ico">' + ico + '</span></div>' +
+            '<h4>' + esc(g.title) + '</h4>' +
+            '<div class="skill-tags">' + tags + '</div></div>';
+        }).join("");
+        /* Re-bind skill filter buttons */
+        var activeF = document.querySelector("[data-skill-filter].active");
+        var curF = activeF ? activeF.getAttribute("data-skill-filter") : "all";
+        document.querySelectorAll("[data-skill-filter]").forEach(function(btn){
+          if(btn.dataset.rebound) return;
+          btn.dataset.rebound = "1";
+          btn.addEventListener("click", function(){
+            var f = btn.getAttribute("data-skill-filter");
+            document.querySelectorAll("[data-skill-filter]").forEach(function(b){ b.classList.toggle("active", b === btn); });
+            document.querySelectorAll("[data-skills-grid] .skill-group").forEach(function(c){
+              var cat = c.getAttribute("data-skill-cat");
+              if(f === "all"){ c.classList.remove("skill-dimmed", "skill-matched"); }
+              else { c.classList.toggle("skill-dimmed", cat !== f); c.classList.toggle("skill-matched", cat === f); }
+            });
+          });
+        });
+        if(curF !== "all" && activeF) activeF.click();
+      }
+    }
+
+    /* 7. Projects */
+    if(Array.isArray(d.projects)){
+      var prjGrid = document.querySelector("#projects .project-grid");
+      if(prjGrid){
+        prjGrid.innerHTML = d.projects.map(function(pr){
+          var bCls = "badge" + (pr.badgeStyle ? " " + esc(pr.badgeStyle) : "");
+          var fields = "";
+          if(pr.problem) fields += '<div class="proj-field"><span class="fk">Engineering Problem</span><p>' + esc(pr.problem) + '</p></div>';
+          if(pr.contribution) fields += '<div class="proj-field"><span class="fk">My Contribution</span><p>' + esc(pr.contribution) + '</p></div>';
+          if(pr.outcome) fields += '<div class="proj-field"><span class="fk">Engineering Outcome</span><p>' + esc(pr.outcome) + '</p></div>';
+          var tagsHtml = (pr.tags || []).map(function(t){ return '<span class="skill-tag">' + esc(t) + '</span>'; }).join("");
+          if(pr.ctaHref){
+            var ext = /^https?:/i.test(pr.ctaHref) ? ' target="_blank" rel="noopener"' : "";
+            tagsHtml += '<a class="btn" href="' + esc(pr.ctaHref) + '"' + ext + ' style="margin-top:4px;">' + esc(pr.ctaText || "View Project →") + '</a>';
+          }
+          return '<div class="panel project-card" data-tilt>' +
+            '<div class="top"><h4>' + esc(pr.title) + '</h4><span class="' + bCls + '">' + esc(pr.badge || "PROJECT") + '</span></div>' +
+            '<div class="period">' + esc(pr.period) + '</div>' +
+            '<p class="proj-summary">' + esc(pr.summary) + '</p>' +
+            '<div class="proj-fields">' + fields + '</div>' +
+            '<div class="tags">' + tagsHtml + '</div></div>';
+        }).join("");
+        bindTilt(prjGrid);
+      }
+    }
+
+    /* 8. Certificates */
+    if(Array.isArray(d.certificates)){
+      var certGrid = document.querySelector("#certificates .cert-grid");
+      if(certGrid){
+        certGrid.innerHTML = d.certificates.map(function(c){
+          var src = resolveAnyImg(c.img);
+          return '<div class="cert-card" data-tilt data-lightbox="' + esc(src) + '" data-caption="' + esc(c.title + " — " + c.issuer) + '">' +
+            '<div class="thumb"><img src="' + esc(src) + '" alt="' + esc(c.title) + '" loading="lazy" decoding="async"></div>' +
+            '<div class="info"><h5>' + esc(c.title) + '</h5><div class="issuer">' + esc(c.issuer) + '</div><div class="date">' + esc(c.date) + '</div></div></div>';
+        }).join("");
+        bindTilt(certGrid);
+      }
+    }
+
+    /* 9. Gallery */
+    if(Array.isArray(d.gallery)){
+      var galGrid = document.querySelector("[data-gallery-grid]");
+      if(galGrid){
+        galGrid.innerHTML = d.gallery.map(function(g){
+          var src = resolveAnyImg(g.img);
+          return '<div class="gallery-item" data-category="' + esc(g.category || "machine") + '" data-lightbox="' + esc(src) + '" data-caption="' + esc(g.lightboxCaption || g.caption) + '">' +
+            '<div class="imgwrap"><img src="' + esc(src) + '" alt="' + esc(g.caption) + '" loading="lazy" decoding="async"></div>' +
+            '<span class="gallery-tag">' + esc(g.tag || g.category || "Photo") + '</span>' +
+            '<div class="cap">' + esc(g.caption) + '</div></div>';
+        }).join("");
+        /* Re-sync gallery filters */
+        document.querySelectorAll(".gallery-filter").forEach(function(btn){
+          btn.onclick = function(){
+            var f = btn.getAttribute("data-filter");
+            document.querySelectorAll(".gallery-filter").forEach(function(b){
+              b.classList.toggle("active", b === btn);
+              b.setAttribute("aria-pressed", String(b === btn));
+            });
+            var vis = 0;
+            galGrid.querySelectorAll(".gallery-item").forEach(function(item){
+              var m = f === "all" || item.getAttribute("data-category") === f;
+              item.classList.toggle("filtered-out", !m);
+              if(m) vis++;
+            });
+            var empty = document.querySelector("[data-gallery-empty]");
+            if(empty) empty.hidden = vis !== 0;
+          };
+        });
+      }
+    }
+
+    /* 10. Resume Highlights */
+    if(d.resume){
+      var res = d.resume;
+      var ct = document.querySelector("[data-cv-title]");
+      if(ct && res.cardTitle) ct.textContent = res.cardTitle;
+      var rh = document.querySelector("#resume .resume-highlights");
+      if(rh){
+        var chipsHtml = (res.chips || []).map(function(c){ return '<span class="skill-tag">' + esc(c) + '</span>'; }).join("");
+        var rowsHtml = (res.rows || []).map(function(r){
+          return '<div class="rh-row"><span class="k">' + esc(r.k) + '</span><span class="v">' + esc(r.v) + '</span></div>';
+        }).join("");
+        rh.innerHTML = '<p style="font-size:14px;line-height:1.75;color:var(--text-dim);margin:0 0 20px;">' + esc(res.summary || "") + '</p>' +
+          '<div class="eyebrow" style="margin-bottom:10px;">Highlights</div>' +
+          '<div class="skill-tags" style="margin-top:0;margin-bottom:22px;">' + chipsHtml + '</div>' + rowsHtml;
+      }
+    }
+
+    /* 11. Contact & Footer */
+    if(d.contact){
+      var co = d.contact;
+      var ch2 = document.querySelector("#contact .section-head h2");
+      if(ch2 && co.heading) ch2.textContent = co.heading;
+      var cg = document.querySelector("#contact .contact-grid");
+      if(cg){
+        cg.innerHTML =
+          '<a class="panel contact-card" href="mailto:' + esc(co.email) + '" style="text-decoration:none;color:inherit;">' +
+            '<span class="label">Email</span><div class="link-row"><span class="value">' + esc(co.email) + '</span><button class="copy-btn" data-copy="' + esc(co.email) + '">COPY</button></div></a>' +
+          '<a class="panel contact-card" href="tel:' + esc((co.phone || "").replace(/\s+/g, "")) + '" style="text-decoration:none;color:inherit;">' +
+            '<span class="label">Phone</span><div class="link-row"><span class="value">' + esc(co.phone) + '</span><button class="copy-btn" data-copy="' + esc(co.phone) + '">COPY</button></div></a>' +
+          '<div class="panel contact-card"><span class="label">LinkedIn</span><div class="link-row">' +
+            '<a class="value" href="' + esc(co.linkedinUrl) + '" target="_blank" rel="noopener">' + esc(co.linkedinLabel || co.linkedinUrl) + '</a><span class="mono dim" style="font-size:11px;">&#8599;</span></div></div>' +
+          '<div class="panel contact-card"><span class="label">Location</span><div class="link-row"><span class="value">' + esc(co.location) + '</span></div></div>';
+        cg.querySelectorAll("[data-copy]").forEach(function(btn){
+          btn.addEventListener("click", async function(e){
+            e.preventDefault(); e.stopPropagation();
+            var t = btn.getAttribute("data-copy"), orig = btn.textContent;
+            try{ await navigator.clipboard.writeText(t); btn.textContent = "COPIED"; }catch(err){ btn.textContent = t; }
+            setTimeout(function(){ btn.textContent = orig; }, 1600);
+          });
+        });
+      }
+      var footerSpans = document.querySelectorAll(".footer > span");
+      if(footerSpans[0] && co.footerOwner){
+        footerSpans[0].innerHTML = '&copy; <span data-year>' + new Date().getFullYear() + '</span> ' + esc(co.footerOwner);
+      }
+      if(footerSpans[1] && co.footerNote) footerSpans[1].textContent = co.footerNote;
+    }
+  }
+
+  /* Preview iframe mode: skip boot loader & reveal immediately */
+  if(isPreviewFrame){
+    var bl = document.querySelector("[data-boot-loader]");
+    if(bl) bl.remove();
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+    window.addEventListener("message", function(e){
+      if(e.data && e.data.type === "PORTFOLIO_LIVE_UPDATE" && e.data.data){
+        applyPortfolioData(e.data.data);
+      }
+      if(e.data && e.data.type === "PORTFOLIO_SCROLL_TO" && e.data.sectionId){
+        var target = document.getElementById(e.data.sectionId);
+        if(target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    try{
+      var draftStr = localStorage.getItem("fady_portfolio_draft");
+      if(draftStr) applyPortfolioData(JSON.parse(draftStr));
+    }catch(e){}
+  }
+
+  /* Live hydration on normal visits: fetch portfolio-data.json */
+  (async function loadLiveData(){
+    var localDraft = null;
+    try{
+      if(isPreviewFrame || localStorage.getItem("fady_owner_mode") === "1"){
+        var raw = localStorage.getItem("fady_portfolio_draft");
+        if(raw) localDraft = JSON.parse(raw);
+      }
+    }catch(e){}
+
+    if(location.protocol === "http:" || location.protocol === "https:"){
+      try{
+        var r = await fetch("portfolio-data.json?t=" + Date.now(), { cache: "no-store" });
+        if(r.ok){
+          var remoteData = await r.json();
+          if(localDraft && localDraft.__draftTs && localDraft.__draftTs > (remoteData.version || 0) && isPreviewFrame){
+            applyPortfolioData(localDraft);
+          } else {
+            applyPortfolioData(remoteData);
+          }
+          return;
+        }
+      }catch(e){}
+    }
+    if(localDraft) applyPortfolioData(localDraft);
+  })();
 })();
 </script>
 

@@ -1,0 +1,439 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-30",
+  "theme": {
+    "accent": "#3d8bff",
+    "teal": "#22d3c8",
+    "particles": true,
+    "tilt3d": true,
+    "bootLoader": true
+  },
+  "hero": {
+    "brandName": "FADY MAMDOUH",
+    "brandRole": "Mechatronics Engineer",
+    "availability": "OPEN TO WORK",
+    "baseLocation": "SOHAG, EG",
+    "statusText": "SYSTEM · MECHATRONICS ENGINEER ·",
+    "statusCity": "SOHAG",
+    "headlinePrefix": "Engineering the ",
+    "headlineAccent1": "intelligence",
+    "headlineMid": " layer for industrial ",
+    "headlineAccent2": "machines",
+    "headlineSuffix": ".",
+    "roles": [
+      "Industrial AI & Predictive Maintenance",
+      "Siemens S7-1200 & Industry 4.0",
+      "Explainable AI (XAI) & FastAPI",
+      "Mechatronics & Robotics Engineering",
+      "Freelance STEM AI Trainer"
+    ],
+    "lede": "I'm Fady Mamdouh Elgamil, a Mechatronics Engineer specializing in Industrial AI — combining PLC-based automation (Siemens S7-1200) with machine learning for predictive maintenance, fault diagnosis, and Explainable AI. USAID Scholar, MTSU exchange alumnus, and Freelance AI Trainer.",
+    "portraitName": "Fady Mamdouh Elgamil",
+    "portraitSubtitle": "Mechatronics Engineer",
+    "portraitTagline": "Industrial AI • PLC Automation • Smart Manufacturing",
+    "portraitImg": "inline:hero-photo",
+    "telemetryLabel": "AI HEALTH INDEX",
+    "telemetryValue": "98.4% · NOMINAL",
+    "stats": [
+      { "value": "A-", "label": "SAPRS Graduation Grade" },
+      { "value": "USAID", "label": "Global Scholar, 2021–26" },
+      { "value": "MTSU", "label": "USA Exchange, 2024" },
+      { "value": "CSWA", "label": "SolidWorks Certified" }
+    ]
+  },
+  "about": {
+    "heading": "A mechatronics engineer working across the full machine stack.",
+    "identity": [
+      { "k": "Name", "v": "Fady Mamdouh Elgamil" },
+      { "k": "Title", "v": "Mechatronics Engineer" },
+      { "k": "Current Role", "v": "AI Trainer (Freelance)" },
+      { "k": "Focus", "v": "Industrial Automation & Industrial AI" },
+      { "k": "University", "v": "Assiut University, Egypt" },
+      { "k": "Program", "v": "B.Eng. Mechatronics & Robotics (2021–2026)" },
+      { "k": "Exchange", "v": "MTSU, USA (Aug–Dec 2024)" },
+      { "k": "Credentials", "v": "CSWA · Microsoft ML (DEPI) · Azure AI" },
+      { "k": "Location", "v": "Sohag, Egypt" }
+    ],
+    "paragraphs": [
+      "I'm a Mechatronics Engineer, graduated from Assiut University, specializing in Industrial Artificial Intelligence. My expertise spans mechatronics, robotics, embedded systems, sensors, industrial automation, control systems, and Industrial AI — the full stack connecting a physical machine to an intelligent decision layer. On the SAPRS graduation project, my primary contribution was designing and developing the Industrial AI layer: predictive maintenance and fault-diagnosis models, explainable AI, and the backend AI services that integrate machine learning into the platform's dashboard.",
+      "Currently working as a Freelance AI Trainer (2026–Present), I design original STEM evaluation problems in engineering and physics, review JSON benchmark verifiers across computational physics and structural mechanics, and evaluate AI reasoning quality. As a USAID Scholar (2021–2026), MTSU exchange alumnus, Certified SOLIDWORKS Associate (CSWA), and DEPI Microsoft ML Engineer graduate, I bridge physical mechatronics with modern AI systems."
+    ],
+    "chips": [
+      "Industrial Automation",
+      "Industry 4.0",
+      "Control Theory",
+      "Control Engineering",
+      "Industrial IoT",
+      "Embedded Systems",
+      "Robotics",
+      "Industrial AI"
+    ]
+  },
+  "journey": [
+    {
+      "title": "B.Eng. Mechatronics & Robotics begins",
+      "period": "Sep 2021",
+      "org": "Assiut University, Egypt",
+      "desc": "Started the five-year Mechatronics and Robotics program, alongside acceptance into the USAID Global Scholars Activity.",
+      "type": "normal",
+      "tag": ""
+    },
+    {
+      "title": "AUC Academic English Program",
+      "period": "Dec 2021 – Aug 2023",
+      "org": "American University in Cairo — School of Continuing Education",
+      "desc": "Completed 440 contact hours across the Pre-Academic Program (100 hrs) and Supplemental English Language Programs 1 & 2 (340 hrs) under USAID funding, achieving B2 proficiency.",
+      "type": "normal",
+      "tag": ""
+    },
+    {
+      "title": "Leadership & Volunteering — IEEE & ENACTUS",
+      "period": "Jan 2023 – 2025",
+      "org": "ENACTUS Assiut (Media Presentation) · IEEE Assiut Student Branch",
+      "desc": "Contributed to a Top 10 national ranking among 30+ universities at ENACTUS Assiut by coordinating technical presentation assets, and increased student engagement by 20% at IEEE Assiut by organizing 3+ technical workshops for 200+ attendees.",
+      "type": "normal",
+      "tag": ""
+    },
+    {
+      "title": "Leadership & Skills Development Program",
+      "period": "Aug–Sep, 2021 – 2024",
+      "org": "Aspire Consulting International, with USAID",
+      "desc": "Annual structured training in leadership, communication and professional soft skills, completed each year as part of the USAID Scholars Activity.",
+      "type": "normal",
+      "tag": ""
+    },
+    {
+      "title": "Exchange semester at MTSU, USA",
+      "period": "Aug – Dec 2024",
+      "org": "Middle Tennessee State University",
+      "desc": "Selected for a fully funded USAID Global Scholars exchange semester, studying advanced mechatronics systems abroad.",
+      "type": "milestone",
+      "tag": "Milestone"
+    },
+    {
+      "title": "Microsoft Machine Learning Engineer & Business English — DEPI",
+      "period": "Nov 2025 – Jul 2026",
+      "org": "Digital Egypt Pioneers Initiative, MCIT Egypt · Berlitz",
+      "desc": "Intensive training in Python, statistics, machine learning, deep learning, NLP, computer vision, transfer learning, prompt engineering, and MLOps (MLflow, Hugging Face), paired with Business English (Round 4) delivered by Berlitz.",
+      "type": "normal",
+      "tag": ""
+    },
+    {
+      "title": "SAPRS Graduation Project (Grade: A-)",
+      "period": "Sep 2025 – Jul 2026",
+      "org": "Assiut University · Flagship Graduation Project",
+      "desc": "Built the Industrial AI & Predictive Maintenance layer for a Siemens S7-1200–based smart plastic recycling cell — Node-RED telemetry integration, Scikit-learn anomaly detection, 88-fault knowledge base, FastAPI services, and Explainable AI Copilot.",
+      "type": "milestone",
+      "tag": "Milestone"
+    },
+    {
+      "title": "IEEE Made in Egypt — Certificate of Appreciation",
+      "period": "2026",
+      "org": "IEEE Egypt Section & IEEE Young Professionals Egypt",
+      "desc": "Recognized for contribution and effort as part of the Made in Egypt Program, 20th Edition.",
+      "type": "normal",
+      "tag": ""
+    },
+    {
+      "title": "AI Trainer — STEM & Engineering Evaluation",
+      "period": "2026 – Present",
+      "org": "Freelance · Computational Physics & Structural Mechanics Benchmarks",
+      "desc": "Designing original STEM evaluation problems in engineering and physics calibrated to target AI model difficulty levels; reviewing and correcting benchmark task files (JSON) for verifier compliance; evaluating AI-generated solutions for technical accuracy, reasoning quality, and instruction following.",
+      "type": "current",
+      "tag": "Current Role"
+    }
+  ],
+  "education": [
+    {
+      "title": "B.Eng. Mechatronics & Robotics Engineering",
+      "org": "Assiut University, Egypt · Sep 2021 – Jul 2026",
+      "desc": "Graduation Project: SAPRS — PLC-Controlled Manufacturing System with Industrial AI for Predictive Maintenance & Fault Diagnosis. Grade: A-.",
+      "badge": "COMPLETED",
+      "badgeStyle": "ok",
+      "logo": "inline:edu-0",
+      "mark": "AU"
+    },
+    {
+      "title": "USAID Global Scholars Exchange Semester",
+      "org": "Middle Tennessee State University, USA · Aug – Dec 2024",
+      "desc": "Fully funded international exchange semester with specialized coursework in advanced mechatronics systems.",
+      "badge": "COMPLETED",
+      "badgeStyle": "ok",
+      "logo": "inline:edu-1",
+      "mark": "MTSU"
+    },
+    {
+      "title": "USAID Scholar",
+      "org": "USAID Global Scholars Activity · 2021 – 2026",
+      "desc": "Competitively selected for a fully funded, multi-year scholarship covering academic development, international exchange, English training, leadership and entrepreneurship. Maintained active status for 4+ consecutive years.",
+      "badge": "COMPLETED",
+      "badgeStyle": "ok",
+      "logo": "inline:edu-2",
+      "mark": "USAID"
+    },
+    {
+      "title": "Academic English Program",
+      "org": "American University in Cairo — SCE · Dec 2021 – Aug 2023",
+      "desc": "Completed 440 contact hours of Academic English under USAID funding across Pre-Academic and SELP 1 & 2, achieving B2 proficiency.",
+      "badge": "COMPLETED",
+      "badgeStyle": "accent",
+      "logo": "inline:edu-3",
+      "mark": "AUC"
+    },
+    {
+      "title": "Microsoft AI & Machine Learning Engineer",
+      "org": "Digital Egypt Pioneers Initiative (DEPI), MCIT Egypt · Nov 2025 – Jul 2026",
+      "desc": "Python, statistics, machine learning, deep learning, NLP, computer vision, transfer learning, prompt engineering, and MLOps (MLflow, Hugging Face) — applied directly to the SAPRS Industrial AI layer.",
+      "badge": "GRADUATED",
+      "badgeStyle": "accent",
+      "logo": "inline:edu-4",
+      "mark": "MS"
+    },
+    {
+      "title": "Leadership & Skills Development Program",
+      "org": "Aspire Consulting International, with USAID · Aug–Sep, 2021 – 2024",
+      "desc": "Annual structured training in leadership, communication, and professional soft skills as part of the USAID Scholars Activity.",
+      "badge": "COMPLETED",
+      "badgeStyle": "warn",
+      "logo": "",
+      "mark": "ASP"
+    },
+    {
+      "title": "Certified SOLIDWORKS Associate (CSWA)",
+      "org": "Dassault Systèmes · Professional Engineering Certification",
+      "desc": "Industry-recognized mechanical CAD certification validating 3D part modeling, assembly design, and engineering drawing proficiency in SOLIDWORKS.",
+      "badge": "CERTIFIED",
+      "badgeStyle": "ok",
+      "logo": "",
+      "mark": "SW"
+    },
+    {
+      "title": "Microsoft Azure AI Training Certificates",
+      "org": "Azure AI Engineer Associate & Azure AI Fundamentals · Training",
+      "desc": "Completed Microsoft Azure AI Engineer Associate and Azure AI Fundamentals training tracks covering cloud AI workloads, ML deployment, and applied AI services.",
+      "badge": "COMPLETED",
+      "badgeStyle": "accent",
+      "logo": "",
+      "mark": "AZ"
+    }
+  ],
+  "skills": [
+    {
+      "code": "GRP-01",
+      "title": "Automation & Control",
+      "category": "automation",
+      "tags": ["Siemens S7-1200", "PLC Systems", "Delta PLC", "TIA Portal", "SCADA", "HMI", "PID Control", "Sensor Integration", "Actuator Control", "Motor Control"]
+    },
+    {
+      "code": "GRP-02",
+      "title": "AI & Machine Learning",
+      "category": "ai",
+      "tags": ["Python", "Scikit-learn", "TensorFlow", "Deep Learning", "Computer Vision", "Machine Learning", "Anomaly Detection", "Explainable AI (XAI)", "Root Cause Analysis", "Sensor Fusion"]
+    },
+    {
+      "code": "GRP-03",
+      "title": "Industrial AI & IIoT",
+      "category": "iiot",
+      "tags": ["Predictive Maintenance", "Condition Monitoring", "Fault Diagnosis", "Digital Twin", "Node-RED", "Industrial IoT", "Industry 4.0", "Real-Time Monitoring", "Data Acquisition"]
+    },
+    {
+      "code": "GRP-04",
+      "title": "Software Development & APIs",
+      "category": "software",
+      "tags": ["FastAPI", "REST APIs", "WebSockets", "Git", "Backend Integration", "MLflow / Hugging Face"]
+    },
+    {
+      "code": "GRP-05",
+      "title": "Databases & Data Engineering",
+      "category": "software",
+      "tags": ["SQLite", "PostgreSQL", "InfluxDB", "Pandas", "NumPy", "Data Pipelines"]
+    },
+    {
+      "code": "GRP-06",
+      "title": "Robotics, Embedded & CAD",
+      "category": "hardware",
+      "tags": ["SOLIDWORKS (CSWA)", "AutoCAD", "MATLAB / Simulink", "C++", "Raspberry Pi", "Arduino", "PIC Microcontrollers", "Embedded Systems", "Robotics", "Autonomous Navigation"]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Autonomous Grass Cutter Robot",
+      "badge": "PRJ-02",
+      "badgeStyle": "",
+      "period": "Personal Project · 2024",
+      "summary": "Autonomous mowing robot combining mechanical design, embedded control, and computer-vision navigation.",
+      "problem": "Manual mowing requires constant supervision, and existing autonomous mowers are closed-source and costly to customize or repair.",
+      "contribution": "Designed the mechanical chassis and cutting-blade assembly in SOLIDWORKS, built the Raspberry Pi-based embedded control system, and implemented computer-vision autonomous navigation with ML-based path planning.",
+      "outcome": "Used MATLAB kinematics simulation to inform blade speed and power-efficiency design choices ahead of hardware integration.",
+      "tags": ["SOLIDWORKS", "Mechatronics", "Raspberry Pi", "Embedded Systems", "Computer Vision", "Machine Learning", "MATLAB", "Robotics"],
+      "ctaHref": "",
+      "ctaText": ""
+    },
+    {
+      "title": "Control Systems Simulator",
+      "badge": "PRJ-03",
+      "badgeStyle": "",
+      "period": "Personal Project · 2023",
+      "summary": "MATLAB/Simulink model of a digital PID controller for closed-loop stability analysis.",
+      "problem": "Tuning PID gains directly on hardware risks instability and poor transient response without a validated model to test against first.",
+      "contribution": "Implemented a digital PID controller in MATLAB/Simulink, analyzed transient response, and tuned gains to minimize steady-state error.",
+      "outcome": "Produced a reusable Simulink model for evaluating closed-loop stability and gain-tuning trade-offs before deployment.",
+      "tags": ["MATLAB", "Simulink", "Control Systems", "PID Tuning", "Automation"],
+      "ctaHref": "",
+      "ctaText": ""
+    },
+    {
+      "title": "IoT-Based Temperature Monitoring System",
+      "badge": "PRJ-04",
+      "badgeStyle": "",
+      "period": "Personal Project · 2023",
+      "summary": "Wireless embedded system for real-time temperature sensing and telemetry.",
+      "problem": "Manual temperature checks don't scale and can't provide continuous, real-time monitoring of a process or environment.",
+      "contribution": "Built the Arduino-based embedded system, integrated the sensor and circuit interfacing, and implemented wireless transmission of live sensor data.",
+      "outcome": "Delivered a working system for accurate, real-time temperature telemetry over a wireless link.",
+      "tags": ["Arduino", "Embedded Systems", "Sensors", "Wireless Telemetry", "IoT"],
+      "ctaHref": "",
+      "ctaText": ""
+    },
+    {
+      "title": "SAPRS",
+      "badge": "PRJ-01 · FLAGSHIP",
+      "badgeStyle": "accent",
+      "period": "Graduation Project · Sep 2025 – Jul 2026",
+      "summary": "PLC-controlled Industry 4.0 manufacturing cell with an Industrial AI layer for predictive maintenance and fault diagnosis.",
+      "problem": "",
+      "contribution": "Designed and built the Industrial AI layer — predictive maintenance, Explainable AI, backend, and system integration. Full case study, team scope, and my contribution breakdown live in the dedicated section above.",
+      "outcome": "",
+      "tags": [],
+      "ctaHref": "#saprs",
+      "ctaText": "Open Case Study →"
+    }
+  ],
+  "certificates": [
+    {
+      "title": "Microsoft Machine Learning Engineer",
+      "issuer": "Digital Egypt Pioneers Program · MCIT Egypt",
+      "date": "Nov 2025 – Jul 2026",
+      "img": "inline:cert-0"
+    },
+    {
+      "title": "Business English Track — Round 4",
+      "issuer": "Digital Egypt Pioneers Initiative · Delivered by Berlitz",
+      "date": "Nov 2025 – Jul 2026",
+      "img": "inline:cert-1"
+    },
+    {
+      "title": "USAID Global Scholars — MTSU Completion",
+      "issuer": "Middle Tennessee State University, Office of International Affairs",
+      "date": "Dec 11, 2024",
+      "img": "mtsu-cert.jpg"
+    },
+    {
+      "title": "Supplemental English Language Program 1",
+      "issuer": "American University in Cairo — SCE",
+      "date": "Mar – Sep 2022 · 170 hrs",
+      "img": "auc-selp1.jpg"
+    },
+    {
+      "title": "Supplemental English Language Program 2",
+      "issuer": "American University in Cairo — SCE",
+      "date": "Nov 2022 – Aug 2023 · 170 hrs",
+      "img": "auc-selp2.jpg"
+    },
+    {
+      "title": "Pre-Academic Program",
+      "issuer": "American University in Cairo — SCE",
+      "date": "Dec 2021 – Feb 2022 · 100 hrs",
+      "img": "auc-preacademic.jpg"
+    },
+    {
+      "title": "Leadership & Skills Development Program",
+      "issuer": "Aspire Consulting International — USAID Scholars Activity",
+      "date": "2023 – 2024",
+      "img": "aspire-leadership.jpg"
+    },
+    {
+      "title": "Made in Egypt Program — Certificate of Appreciation",
+      "issuer": "IEEE Egypt Section · IEEE Young Professionals Egypt",
+      "date": "MIE 20th Edition, 2026",
+      "img": "mie-cert.jpg"
+    }
+  ],
+  "gallery": [
+    {
+      "caption": "SAPRS production cell on the shop floor",
+      "lightboxCaption": "SAPRS injection-molding cell producing recycled-plastic hexagonal tiles",
+      "category": "machine",
+      "tag": "Machine",
+      "img": "saprs-machine.jpg"
+    },
+    {
+      "caption": "Finished output units, ready for inspection",
+      "lightboxCaption": "Finished hexagonal recycled-plastic output units",
+      "category": "machine",
+      "tag": "Output",
+      "img": "hex-pads.jpg"
+    },
+    {
+      "caption": "Graduation project team, Assiut University",
+      "lightboxCaption": "Graduation project team, Mechatronics & Robotics Engineering, Assiut University",
+      "category": "team",
+      "tag": "Team",
+      "img": "team-group.jpg"
+    },
+    {
+      "caption": "Dashboard — machine & digital twin overview",
+      "lightboxCaption": "SAPRS Dashboard — Overview screen",
+      "category": "dashboard",
+      "tag": "Dashboard",
+      "img": "saprs-overview.jpg"
+    },
+    {
+      "caption": "Fault knowledge base — 88 Siemens fault entries",
+      "lightboxCaption": "SAPRS Fault Knowledge Base",
+      "category": "dashboard",
+      "tag": "Dashboard",
+      "img": "saprs-knowledge.jpg"
+    },
+    {
+      "caption": "Explainable AI Copilot interface",
+      "lightboxCaption": "SAPRS Explainable AI Copilot",
+      "category": "dashboard",
+      "tag": "Dashboard",
+      "img": "saprs-copilot.jpg"
+    }
+  ],
+  "resume": {
+    "cardTitle": "Fady Mamdouh — CV",
+    "summary": "Mechatronics Engineer specializing in Industrial AI, combining PLC-based automation with machine learning for predictive maintenance and fault diagnosis. Developed the AI and data-integration layer of a Siemens S7-1200–based recycling system as a graduation project (Grade: A-). Currently an AI Trainer (Freelance), USAID Scholar, and MTSU exchange alumnus.",
+    "chips": [
+      "Mechatronics & Robotics",
+      "Industrial AI Specialist",
+      "Siemens S7-1200 & Node-RED",
+      "Predictive Maintenance",
+      "Explainable AI (XAI)",
+      "FastAPI & REST APIs",
+      "CSWA Certified",
+      "AI Trainer (STEM)"
+    ],
+    "rows": [
+      { "k": "Experience", "v": "AI Trainer (Freelance, 2026–Present) — STEM & Physics Benchmarks" },
+      { "k": "Education", "v": "B.Eng. Mechatronics & Robotics, Assiut University (2021–2026)" },
+      { "k": "Flagship Project", "v": "SAPRS — Smart Automated Plastic Recycling System (Grade: A-)" },
+      { "k": "International", "v": "USAID Scholar (2021–2026); MTSU Exchange, USA (2024); AUC English (440h, B2)" },
+      { "k": "Certifications", "v": "CSWA (SOLIDWORKS); Microsoft ML Engineer (DEPI); Azure AI Engineer & Fundamentals; Berlitz Business English" },
+      { "k": "Leadership", "v": "ENACTUS Assiut (Top 10 / 30+ unis); IEEE Assiut (+20% engagement, 200+ attendees)" },
+      { "k": "Languages", "v": "Arabic (Native); English (Professional Working Proficiency, B2)" }
+    ]
+  },
+  "contact": {
+    "heading": "Open to graduate opportunities in industrial automation & industrial AI.",
+    "email": "fadymamdouh1234@gmail.com",
+    "phone": "+20 106 557 0487",
+    "linkedinUrl": "https://www.linkedin.com/in/fady-asham",
+    "linkedinLabel": "linkedin.com/in/fady-asham",
+    "location": "Sohag, Egypt",
+    "footerOwner": "Fady Mamdouh Elgamil — Mechatronics Engineer",
+    "footerNote": "Built as an engineering case study, not a template."
+  }
+}
