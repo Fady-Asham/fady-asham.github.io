@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 1798639601,
   "updatedAt": "2026-12-30",
   "theme": {
     "accent": "#3d8bff",
@@ -10,7 +10,7 @@
   },
   "hero": {
     "brandName": "FADY MAMDOUH",
-    "brandRole": "Mechatronics Engineer",
+    "brandRole": "Electromechanical & Mechatronics",
     "availability": "OPEN TO WORK",
     "baseLocation": "SOHAG, EG",
     "statusText": "SYSTEM · MECHATRONICS ENGINEER ·",
@@ -21,51 +21,90 @@
     "headlineAccent2": "machines",
     "headlineSuffix": ".",
     "roles": [
-      "Industrial AI & Predictive Maintenance",
-      "Siemens S7-1200 & Industry 4.0",
-      "Explainable AI (XAI) & FastAPI",
-      "Mechatronics & Robotics Engineering",
-      "Freelance STEM AI Trainer"
+      "Mechatronics & Electromechanical Engineering",
+      "PLC Automation, SCADA & Control Systems",
+      "Preventive & Predictive Maintenance",
+      "Industrial AI & Smart Monitoring",
+      "CAD Design (SOLIDWORKS CSWA & AutoCAD)"
     ],
-    "lede": "I'm Fady Mamdouh Elgamil, a Mechatronics Engineer specializing in Industrial AI — combining PLC-based automation (Siemens S7-1200) with machine learning for predictive maintenance, fault diagnosis, and Explainable AI. USAID Scholar, MTSU exchange alumnus, and Freelance AI Trainer.",
+    "lede": "I'm Fady Mamdouh Elgamil, a Mechatronics & Electromechanical Engineer combining industrial automation (Siemens S7-1200, SCADA/HMI), preventive & predictive maintenance, CAD design (CSWA), and Industrial AI for smart monitoring and fault diagnosis. USAID Scholar and MTSU exchange alumnus.",
     "portraitName": "Fady Mamdouh Elgamil",
-    "portraitSubtitle": "Mechatronics Engineer",
-    "portraitTagline": "Industrial AI • PLC Automation • Smart Manufacturing",
+    "portraitSubtitle": "Mechatronics & Electromechanical Engineer",
+    "portraitTagline": "Electromechanical • Automation • Smart Monitoring",
     "portraitImg": "inline:hero-photo",
     "telemetryLabel": "AI HEALTH INDEX",
     "telemetryValue": "98.4% · NOMINAL",
     "stats": [
-      { "value": "A-", "label": "SAPRS Graduation Grade" },
-      { "value": "USAID", "label": "Global Scholar, 2021–26" },
-      { "value": "MTSU", "label": "USA Exchange, 2024" },
-      { "value": "CSWA", "label": "SolidWorks Certified" }
+      {
+        "value": "A-",
+        "label": "SAPRS Graduation Grade"
+      },
+      {
+        "value": "USAID",
+        "label": "Global Scholar, 2021–26"
+      },
+      {
+        "value": "MTSU",
+        "label": "USA Exchange, 2024"
+      },
+      {
+        "value": "CSWA",
+        "label": "SolidWorks Certified"
+      }
     ]
   },
   "about": {
-    "heading": "A mechatronics engineer working across the full machine stack.",
+    "heading": "An electromechanical & mechatronics engineer working across the full machine stack.",
     "identity": [
-      { "k": "Name", "v": "Fady Mamdouh Elgamil" },
-      { "k": "Title", "v": "Mechatronics Engineer" },
-      { "k": "Current Role", "v": "AI Trainer (Freelance)" },
-      { "k": "Focus", "v": "Industrial Automation & Industrial AI" },
-      { "k": "University", "v": "Assiut University, Egypt" },
-      { "k": "Program", "v": "B.Eng. Mechatronics & Robotics (2021–2026)" },
-      { "k": "Exchange", "v": "MTSU, USA (Aug–Dec 2024)" },
-      { "k": "Credentials", "v": "CSWA · Microsoft ML (DEPI) · Azure AI" },
-      { "k": "Location", "v": "Sohag, Egypt" }
+      {
+        "k": "Name",
+        "v": "Fady Mamdouh Elgamil"
+      },
+      {
+        "k": "Title",
+        "v": "Mechatronics & Electromechanical Engineer"
+      },
+      {
+        "k": "Focus",
+        "v": "Electromechanical Systems, Automation & Smart Monitoring"
+      },
+      {
+        "k": "University",
+        "v": "Assiut University, Egypt"
+      },
+      {
+        "k": "Program",
+        "v": "B.Eng. Mechatronics & Robotics (2021–2026)"
+      },
+      {
+        "k": "Exchange",
+        "v": "MTSU, USA (Aug–Dec 2024)"
+      },
+      {
+        "k": "Credentials",
+        "v": "CSWA (SOLIDWORKS) · Microsoft ML (DEPI) · Azure AI"
+      },
+      {
+        "k": "Project Work",
+        "v": "STEM & Engineering AI Evaluator (Freelance, 2026)"
+      },
+      {
+        "k": "Location",
+        "v": "Egypt"
+      }
     ],
     "paragraphs": [
-      "I'm a Mechatronics Engineer, graduated from Assiut University, specializing in Industrial Artificial Intelligence. My expertise spans mechatronics, robotics, embedded systems, sensors, industrial automation, control systems, and Industrial AI — the full stack connecting a physical machine to an intelligent decision layer. On the SAPRS graduation project, my primary contribution was designing and developing the Industrial AI layer: predictive maintenance and fault-diagnosis models, explainable AI, and the backend AI services that integrate machine learning into the platform's dashboard.",
-      "Currently working as a Freelance AI Trainer (2026–Present), I design original STEM evaluation problems in engineering and physics, review JSON benchmark verifiers across computational physics and structural mechanics, and evaluate AI reasoning quality. As a USAID Scholar (2021–2026), MTSU exchange alumnus, Certified SOLIDWORKS Associate (CSWA), and DEPI Microsoft ML Engineer graduate, I bridge physical mechatronics with modern AI systems."
+      "I'm a Mechatronics & Electromechanical Engineer, graduated from Assiut University, combining strong mechanical, electrical, and control-system fundamentals with modern automation and smart condition monitoring. Certified SOLIDWORKS Associate (CSWA) with hands-on experience in PLC/SCADA automation (Siemens S7-1200, Delta), motor and actuator control, sensors, preventive and predictive maintenance, fault diagnosis, and CAD design (AutoCAD, SOLIDWORKS).",
+      "On the SAPRS graduation project (Grade: A-), I built the real-time telemetry integration, 88-fault diagnosis knowledge base, and Industrial AI condition-monitoring layer on top of a Siemens S7-1200–controlled production cell. As a USAID Scholar (2021–2026), Middle Tennessee State University (MTSU, USA) exchange alumnus, and DEPI graduate, I bring international engineering exposure, B2 English proficiency, and cross-functional teamwork to practical electromechanical operations."
     ],
     "chips": [
-      "Industrial Automation",
-      "Industry 4.0",
-      "Control Theory",
+      "Electromechanical Systems",
+      "PLC & SCADA Automation",
+      "Preventive & Predictive Maintenance",
       "Control Engineering",
+      "SOLIDWORKS (CSWA) & AutoCAD",
       "Industrial IoT",
       "Embedded Systems",
-      "Robotics",
       "Industrial AI"
     ]
   },
@@ -135,12 +174,12 @@
       "tag": ""
     },
     {
-      "title": "AI Trainer — STEM & Engineering Evaluation",
-      "period": "2026 – Present",
-      "org": "Freelance · Computational Physics & Structural Mechanics Benchmarks",
-      "desc": "Designing original STEM evaluation problems in engineering and physics calibrated to target AI model difficulty levels; reviewing and correcting benchmark task files (JSON) for verifier compliance; evaluating AI-generated solutions for technical accuracy, reasoning quality, and instruction following.",
-      "type": "current",
-      "tag": "Current Role"
+      "title": "STEM & Engineering AI Evaluator",
+      "period": "2026",
+      "org": "Project-Based (Freelance) · Engineering & Physics Evaluation",
+      "desc": "Designed original engineering and physics technical evaluation problems, audited structured benchmark files for technical accuracy and verification compliance, and evaluated complex engineering solutions for analytical precision.",
+      "type": "normal",
+      "tag": "Project-Based"
     }
   ],
   "education": [
@@ -220,39 +259,102 @@
   "skills": [
     {
       "code": "GRP-01",
-      "title": "Automation & Control",
+      "title": "Electromechanical, Automation & Control",
       "category": "automation",
-      "tags": ["Siemens S7-1200", "PLC Systems", "Delta PLC", "TIA Portal", "SCADA", "HMI", "PID Control", "Sensor Integration", "Actuator Control", "Motor Control"]
+      "tags": [
+        "Electromechanical Systems",
+        "Siemens S7-1200",
+        "PLC Systems",
+        "Delta PLC",
+        "TIA Portal",
+        "SCADA",
+        "HMI",
+        "Motor Control",
+        "PID Control",
+        "Sensor Integration",
+        "Actuator Control",
+        "Electronic Circuits",
+        "Safety Interlocks"
+      ]
     },
     {
       "code": "GRP-02",
-      "title": "AI & Machine Learning",
-      "category": "ai",
-      "tags": ["Python", "Scikit-learn", "TensorFlow", "Deep Learning", "Computer Vision", "Machine Learning", "Anomaly Detection", "Explainable AI (XAI)", "Root Cause Analysis", "Sensor Fusion"]
+      "title": "Maintenance, Reliability & Smart Monitoring",
+      "category": "iiot",
+      "tags": [
+        "Preventive Maintenance",
+        "Predictive Maintenance",
+        "Condition Monitoring",
+        "Fault Diagnosis",
+        "Root Cause Analysis",
+        "Equipment Troubleshooting",
+        "Digital Twin",
+        "Node-RED",
+        "Industrial IoT",
+        "Industry 4.0",
+        "Real-Time Monitoring",
+        "Data Acquisition"
+      ]
     },
     {
       "code": "GRP-03",
-      "title": "Industrial AI & IIoT",
-      "category": "iiot",
-      "tags": ["Predictive Maintenance", "Condition Monitoring", "Fault Diagnosis", "Digital Twin", "Node-RED", "Industrial IoT", "Industry 4.0", "Real-Time Monitoring", "Data Acquisition"]
+      "title": "CAD, Robotics & Embedded Hardware",
+      "category": "hardware",
+      "tags": [
+        "SOLIDWORKS (CSWA)",
+        "AutoCAD",
+        "Engineering Drawing",
+        "MATLAB / Simulink",
+        "C++",
+        "Raspberry Pi",
+        "Arduino",
+        "PIC Microcontrollers",
+        "Embedded Systems",
+        "Robotics",
+        "Autonomous Navigation"
+      ]
     },
     {
       "code": "GRP-04",
-      "title": "Software Development & APIs",
-      "category": "software",
-      "tags": ["FastAPI", "REST APIs", "WebSockets", "Git", "Backend Integration", "MLflow / Hugging Face"]
+      "title": "Industrial AI & Machine Learning",
+      "category": "ai",
+      "tags": [
+        "Python",
+        "Scikit-learn",
+        "TensorFlow",
+        "Deep Learning",
+        "Computer Vision",
+        "Machine Learning",
+        "Anomaly Detection",
+        "Explainable AI (XAI)",
+        "Sensor Fusion"
+      ]
     },
     {
       "code": "GRP-05",
-      "title": "Databases & Data Engineering",
+      "title": "Software Development & APIs",
       "category": "software",
-      "tags": ["SQLite", "PostgreSQL", "InfluxDB", "Pandas", "NumPy", "Data Pipelines"]
+      "tags": [
+        "FastAPI",
+        "REST APIs",
+        "WebSockets",
+        "Git",
+        "Backend Integration",
+        "MLflow / Hugging Face"
+      ]
     },
     {
       "code": "GRP-06",
-      "title": "Robotics, Embedded & CAD",
-      "category": "hardware",
-      "tags": ["SOLIDWORKS (CSWA)", "AutoCAD", "MATLAB / Simulink", "C++", "Raspberry Pi", "Arduino", "PIC Microcontrollers", "Embedded Systems", "Robotics", "Autonomous Navigation"]
+      "title": "Databases & Data Engineering",
+      "category": "software",
+      "tags": [
+        "SQLite",
+        "PostgreSQL",
+        "InfluxDB",
+        "Pandas",
+        "NumPy",
+        "Data Pipelines"
+      ]
     }
   ],
   "projects": [
@@ -265,7 +367,16 @@
       "problem": "Manual mowing requires constant supervision, and existing autonomous mowers are closed-source and costly to customize or repair.",
       "contribution": "Designed the mechanical chassis and cutting-blade assembly in SOLIDWORKS, built the Raspberry Pi-based embedded control system, and implemented computer-vision autonomous navigation with ML-based path planning.",
       "outcome": "Used MATLAB kinematics simulation to inform blade speed and power-efficiency design choices ahead of hardware integration.",
-      "tags": ["SOLIDWORKS", "Mechatronics", "Raspberry Pi", "Embedded Systems", "Computer Vision", "Machine Learning", "MATLAB", "Robotics"],
+      "tags": [
+        "SOLIDWORKS",
+        "Mechatronics",
+        "Raspberry Pi",
+        "Embedded Systems",
+        "Computer Vision",
+        "Machine Learning",
+        "MATLAB",
+        "Robotics"
+      ],
       "ctaHref": "",
       "ctaText": ""
     },
@@ -278,7 +389,13 @@
       "problem": "Tuning PID gains directly on hardware risks instability and poor transient response without a validated model to test against first.",
       "contribution": "Implemented a digital PID controller in MATLAB/Simulink, analyzed transient response, and tuned gains to minimize steady-state error.",
       "outcome": "Produced a reusable Simulink model for evaluating closed-loop stability and gain-tuning trade-offs before deployment.",
-      "tags": ["MATLAB", "Simulink", "Control Systems", "PID Tuning", "Automation"],
+      "tags": [
+        "MATLAB",
+        "Simulink",
+        "Control Systems",
+        "PID Tuning",
+        "Automation"
+      ],
       "ctaHref": "",
       "ctaText": ""
     },
@@ -291,7 +408,13 @@
       "problem": "Manual temperature checks don't scale and can't provide continuous, real-time monitoring of a process or environment.",
       "contribution": "Built the Arduino-based embedded system, integrated the sensor and circuit interfacing, and implemented wireless transmission of live sensor data.",
       "outcome": "Delivered a working system for accurate, real-time temperature telemetry over a wireless link.",
-      "tags": ["Arduino", "Embedded Systems", "Sensors", "Wireless Telemetry", "IoT"],
+      "tags": [
+        "Arduino",
+        "Embedded Systems",
+        "Sensors",
+        "Wireless Telemetry",
+        "IoT"
+      ],
       "ctaHref": "",
       "ctaText": ""
     },
@@ -405,35 +528,56 @@
   ],
   "resume": {
     "cardTitle": "Fady Mamdouh — CV",
-    "summary": "Mechatronics Engineer specializing in Industrial AI, combining PLC-based automation with machine learning for predictive maintenance and fault diagnosis. Developed the AI and data-integration layer of a Siemens S7-1200–based recycling system as a graduation project (Grade: A-). Currently an AI Trainer (Freelance), USAID Scholar, and MTSU exchange alumnus.",
+    "summary": "Mechatronics & Electromechanical Engineer combining strong electromechanical fundamentals, PLC/SCADA automation, and smart condition-monitoring systems to improve equipment reliability and operational efficiency. Certified SOLIDWORKS Associate (CSWA) with hands-on experience in preventive and predictive maintenance, fault diagnosis, root cause analysis, and CAD design (AutoCAD, SOLIDWORKS). USAID Scholar and MTSU (USA) exchange alumnus.",
     "chips": [
-      "Mechatronics & Robotics",
-      "Industrial AI Specialist",
+      "Mechatronics & Electromechanical",
+      "PLC / SCADA & Control",
+      "Preventive & Predictive Maintenance",
+      "Fault Diagnosis & Troubleshooting",
+      "SOLIDWORKS (CSWA) & AutoCAD",
       "Siemens S7-1200 & Node-RED",
-      "Predictive Maintenance",
-      "Explainable AI (XAI)",
-      "FastAPI & REST APIs",
-      "CSWA Certified",
-      "AI Trainer (STEM)"
+      "Industrial IoT & Smart Monitoring",
+      "Industrial AI (XAI)"
     ],
     "rows": [
-      { "k": "Experience", "v": "AI Trainer (Freelance, 2026–Present) — STEM & Physics Benchmarks" },
-      { "k": "Education", "v": "B.Eng. Mechatronics & Robotics, Assiut University (2021–2026)" },
-      { "k": "Flagship Project", "v": "SAPRS — Smart Automated Plastic Recycling System (Grade: A-)" },
-      { "k": "International", "v": "USAID Scholar (2021–2026); MTSU Exchange, USA (2024); AUC English (440h, B2)" },
-      { "k": "Certifications", "v": "CSWA (SOLIDWORKS); Microsoft ML Engineer (DEPI); Azure AI Engineer & Fundamentals; Berlitz Business English" },
-      { "k": "Leadership", "v": "ENACTUS Assiut (Top 10 / 30+ unis); IEEE Assiut (+20% engagement, 200+ attendees)" },
-      { "k": "Languages", "v": "Arabic (Native); English (Professional Working Proficiency, B2)" }
+      {
+        "k": "Education",
+        "v": "B.Eng. Mechatronics & Robotics, Assiut University (2021–2026)"
+      },
+      {
+        "k": "Flagship Project",
+        "v": "SAPRS — Smart Automated Recycling Cell with PLC & Monitoring (Grade: A-)"
+      },
+      {
+        "k": "Project Experience",
+        "v": "STEM & Engineering AI Evaluator — Project-Based Freelance (2026)"
+      },
+      {
+        "k": "Certifications",
+        "v": "CSWA (SOLIDWORKS); Microsoft ML Engineer (DEPI); Azure AI Engineer & Fundamentals; Berlitz Business English"
+      },
+      {
+        "k": "International",
+        "v": "USAID Scholar (2021–2026); MTSU Exchange, USA (2024); AUC English (440h, B2)"
+      },
+      {
+        "k": "Leadership",
+        "v": "ENACTUS Assiut (Top 10 / 30+ unis); IEEE Assiut (+20% engagement, 200+ attendees)"
+      },
+      {
+        "k": "Languages",
+        "v": "Arabic (Native); English (Professional Working Proficiency, B2)"
+      }
     ]
   },
   "contact": {
-    "heading": "Open to graduate opportunities in industrial automation & industrial AI.",
+    "heading": "Open to engineering opportunities in electromechanical systems, automation & smart monitoring.",
     "email": "fadymamdouh1234@gmail.com",
     "phone": "+20 106 557 0487",
     "linkedinUrl": "https://www.linkedin.com/in/fady-asham",
     "linkedinLabel": "linkedin.com/in/fady-asham",
     "location": "Sohag, Egypt",
-    "footerOwner": "Fady Mamdouh Elgamil — Mechatronics Engineer",
+    "footerOwner": "Fady Mamdouh Elgamil — Mechatronics & Electromechanical Engineer",
     "footerNote": "Built as an engineering case study, not a template."
   }
 }
