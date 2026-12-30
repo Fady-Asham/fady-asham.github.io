@@ -1,9 +1,9 @@
 {
-  "version": 1798639601,
+  "version": 1798642692,
   "updatedAt": "2026-12-30",
   "theme": {
-    "accent": "#3d8bff",
-    "teal": "#22d3c8",
+    "accent": "#c9a14a",
+    "teal": "#8fb0d6",
     "particles": true,
     "tilt3d": true,
     "bootLoader": true
